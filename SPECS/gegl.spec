@@ -16,7 +16,7 @@
 Summary:    A graph based image processing framework
 Name:       gegl
 Version:    0.2.0
-Release:    38%{?dist}
+Release:    39%{?dist}
 
 # Compute some version related macros
 # Ugly hack, you need to get your quoting backslashes/percent signs straight
@@ -36,11 +36,11 @@ Patch3:     0001-matting-levin-Fix-the-build-with-recent-suitesparse-.patch
 Patch4:     gegl-0.2.0-linker-flags.patch
 Patch5:     gegl-0.2.0-libopenraw.patch
 Patch6:     gegl-0.2.0-ppc64-rand-fix.patch
+Patch7:     gegl-build-without-exiv2.patch
 BuildRequires:  asciidoc
 BuildRequires:  babl-devel >= 0.1.10
 BuildRequires:  cairo-devel
 BuildRequires:  enscript
-BuildRequires:  exiv2-devel
 BuildRequires:  gdk-pixbuf2-devel >= 2.18.0
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
@@ -220,6 +220,10 @@ make check
 %{_libdir}/pkgconfig/%{name}-%{apiver}.pc
 
 %changelog
+* Mon Nov 04 2019 Jan Grulich <jgrulich@redhat.com> - 0.2.0-39
+- Build without exiv2
+  Resolves: bz#1767748
+
 * Wed Feb 21 2018 Josef Ridky <jridky@redhat.com> - 0.2.0-38
 - Remove Group tag from spec file
 
