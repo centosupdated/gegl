@@ -16,7 +16,7 @@
 Summary:    A graph based image processing framework
 Name:       gegl
 Version:    0.2.0
-Release:    19%{?dist}
+Release:    19%{?dist}.1
 
 # Compute some version related macros
 # Ugly hack, you need to get your quoting backslashes/percent signs straight
@@ -33,6 +33,7 @@ Source0:    ftp://ftp.gimp.org/pub/gegl/%{apiver}/%{name}-%{version}.tar.bz2
 Patch0:     gegl-0.2.0-lua-5.2.patch
 Patch1:     gegl-0.2.0-CVE-2012-4433.patch
 Patch2:     gegl-0.2.0-remove-src-over-op.patch
+Patch3:     gegl-CVE-2021-45463.patch
 BuildRoot:  %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires:  asciidoc
 BuildRequires:  babl-devel >= 0.1.10
@@ -99,6 +100,7 @@ developing with %{name}.
 %patch0 -p1 -b .lua-5.2
 %patch1 -p1 -b .CVE-2012-4433
 %patch2 -p1 -b .remove-src-over-op
+%patch3 -p1 -b .CVE-2021-45463
 
 %build
 # use hardening compiler/linker flags because gegl is likely to deal with
@@ -228,6 +230,9 @@ rm -rf %{buildroot}
 %{_libdir}/pkgconfig/%{name}-%{apiver}.pc
 
 %changelog
+* Tue Jan 11 2022 Josef Ridky <jridky@redhat.com> - 0.2.0-19.1
+- fix CVE-2021-45463 (#2035416)
+
 * Thu Dec  1 2016 Josef Ridky <jridky@redhat.com> - 0.2.0-19
 - add Requires: dcraw (#1279144)
 
